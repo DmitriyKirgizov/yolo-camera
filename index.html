@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <title>YOLO Камера</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="stage">
+    <video id="video" playsinline autoplay muted></video>
+    <canvas id="overlay"></canvas>
+  </div>
+
+  <div id="hud">
+    <div id="stats">
+      <span id="fps">— FPS</span>
+      <span id="backend">…</span>
+    </div>
+  </div>
+
+  <div id="start-screen">
+    <div class="card">
+      <h1>YOLO Камера</h1>
+      <p>Распознавание объектов прямо на iPhone. Модель работает на устройстве, ничего не отправляется в сеть.</p>
+      <button id="start-btn">Включить камеру</button>
+      <p id="status" class="status"></p>
+    </div>
+  </div>
+
+  <!-- ONNX Runtime Web (исполнение модели в браузере) -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
